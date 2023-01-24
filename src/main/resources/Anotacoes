@@ -1,0 +1,10 @@
+Spring Boot Anottations
+
+    -> Stereotype
+        -> São anotações, que são Beans, onde indicará para o Spring, que o mesmo irá gerencia-las.
+            ->Exemplos delas: @Component (o mais generico/ Pai), @Repository, @Service, @RestController
+
+    -> Core
+        ->Beans
+            ->Autowired
+            ->
