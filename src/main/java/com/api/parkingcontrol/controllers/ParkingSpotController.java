@@ -5,6 +5,8 @@ import com.api.parkingcontrol.models.ParkingSpotModel;
 import com.api.parkingcontrol.services.ParkingSpotService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -25,7 +27,17 @@ import java.util.UUID;
 public class ParkingSpotController {
 
     @Autowired
+    //Temos que passar o nome da classe da implementação que queremos dar procedencia na subida do bean
+    //Tem que começar com letra minuscula
+    @Qualifier("parkingSpotServiceImpl")
     private ParkingSpotService parkingSpotService;
+
+    //Essa variavel está la no nosso properties
+    @Value("${app.name}")
+    private String appName;
+
+    @Value("${exemplo.string}")
+    private String exemploString;
 
     @PostMapping
     public ResponseEntity<Object> saveParkingSpot(@RequestBody @Valid ParkingSpotDto parkingSpotDto){
@@ -46,6 +58,7 @@ public class ParkingSpotController {
 
     @GetMapping
     public ResponseEntity<Page<ParkingSpotModel>> getAllParkingSpots(@PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable){
+        System.out.println(String.format("As variaveis globais sao: %s e %s", appName, exemploString));
         return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.findAll(pageable));
     }
 

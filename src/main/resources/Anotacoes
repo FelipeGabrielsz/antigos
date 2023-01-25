@@ -6,5 +6,11 @@ Spring Boot Anottations
 
     -> Core
         ->Beans
-            ->Autowired
-            ->
+            ->@Autowired
+            ->@Qualifier
+                -> Quando temos uma interface, por exemplo, Service e implementamos a mesma em 2 classes diferentes,
+                quando injetamos a mesma na Controller, o spring se perderá, pois não irá saber qual implementação
+                da mesma usurá, então o Qualifier da uma ordem de procedência entre elas
+            @Value
+                -> Conseguimos acessar propriedades criadas no application.properties ou bootstrap dentro
+                da nossa aplicação com o @Value("${propriedade.criada}")
