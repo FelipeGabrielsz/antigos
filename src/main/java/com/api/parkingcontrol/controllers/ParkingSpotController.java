@@ -1,5 +1,6 @@
 package com.api.parkingcontrol.controllers;
 
+import com.api.parkingcontrol.MyBean;
 import com.api.parkingcontrol.dtos.ParkingSpotDto;
 import com.api.parkingcontrol.models.ParkingSpotModel;
 import com.api.parkingcontrol.services.ParkingSpotService;
@@ -32,6 +33,10 @@ public class ParkingSpotController {
     @Qualifier("parkingSpotServiceImpl")
     private ParkingSpotService parkingSpotService;
 
+    @Autowired
+    private MyBean myBean;
+
+
     //Essa variavel está la no nosso properties
     @Value("${app.name}")
     private String appName;
@@ -59,6 +64,7 @@ public class ParkingSpotController {
     @GetMapping
     public ResponseEntity<Page<ParkingSpotModel>> getAllParkingSpots(@PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable){
         System.out.println(String.format("As variaveis globais sao: %s e %s", appName, exemploString));
+        myBean.method();
         return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.findAll(pageable));
     }
 

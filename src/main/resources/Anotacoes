@@ -14,3 +14,14 @@ Spring Boot Anottations
             @Value
                 -> Conseguimos acessar propriedades criadas no application.properties ou bootstrap dentro
                 da nossa aplicação com o @Value("${propriedade.criada}")
+
+    -> Context
+        ->@Configuration
+            -> É um bean de configuração que o Spring irá levar em conta.
+        ->@ComponentScan
+            -> Serve especificar os pacotes em que o spring irá fazer a varredura e validar os beans. Utiliza-se
+            para algo mais custom, como excluir algum determinado package da varredura do Spring, isso porquê o
+            spring já tem essa anotação por default.
+        ->@Bean
+            ->Podemos criar Beans de qualquer classe com essa anotação, porém deverá até então, estar em uma
+            classe de config anotada com @Configuration
