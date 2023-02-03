@@ -1,8 +1,11 @@
 package com.api.parkingcontrol.services.impl;
 
+import com.api.parkingcontrol.MyBean;
 import com.api.parkingcontrol.models.ParkingSpotModel;
 import com.api.parkingcontrol.repositories.ParkingSpotRepository;
 import com.api.parkingcontrol.services.ParkingSpotService;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -13,6 +16,12 @@ import java.util.UUID;
 
 @Service
 public class ParkingSpotServiceImpl implements ParkingSpotService {
+
+    @Autowired
+    MyBean myBean;
+
+    @Autowired
+    private ModelMapper modelMapper;
 
     final ParkingSpotRepository parkingSpotRepository;
 
@@ -38,6 +47,7 @@ public class ParkingSpotServiceImpl implements ParkingSpotService {
     }
 
     public Page<ParkingSpotModel> findAll(Pageable pageable) {
+        myBean.method();
         return parkingSpotRepository.findAll(pageable);
     }
 

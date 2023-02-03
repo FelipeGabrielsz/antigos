@@ -25,3 +25,9 @@ Spring Boot Anottations
         ->@Bean
             ->Podemos criar Beans de qualquer classe com essa anotação, porém deverá até então, estar em uma
             classe de config anotada com @Configuration
+            ->O Spring quando inicializa, ele já sobe todos os Beans e seus contrutores deles juntamente com
+            sua inicialização, ou seja, a classe já é startada quando quando o spring sobe.
+        ->@Lazy
+            ->Como dito no item acima, quando uma classe é anotada com algum bean do spring, a mesma é iniciali-
+            zada juntamente com o spring. Com isso vem o @Lazy, que deixa "preguiçosa" a inicialização da classe,
+            ou seja, temos que injeta-la em algum lugar para ela inicializar.
