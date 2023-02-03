@@ -45,3 +45,8 @@ Spring Boot Anottations
                 ->Diferente do singleton, o prototype criará o bean sempre quando acionado, ou seja, quando
                 chamado um metodo de dentro da classe bean
             -> Existem outros opções de escopo.
+        -> @PropertySource
+            ->Por padrão, o spring acha automaticamente o arquivo "application.properties", porém se quisermos
+            criar um arquivo custom e fazer ele acha-lo também, precisamos da anotação @PropertySource, exemplo
+            dela:
+                -> @PropertySource("classpath:arquivo-custom.properties")

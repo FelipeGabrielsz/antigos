@@ -9,6 +9,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.context.annotation.Scope;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,6 +30,8 @@ import java.util.UUID;
 @RequestMapping("/parking-spot")
 //Definindo o escopo dessa classe
 @Scope("prototype")
+//Especificando o arquivo em que encontrará a propriedade global
+@PropertySource("classpath:custom.properties")
 public class ParkingSpotController {
 
     @Autowired
@@ -49,6 +52,9 @@ public class ParkingSpotController {
 
     @Value("${exemplo.string}")
     private String exemploString;
+
+    @Value("${message}")
+    private String message;
 
     public ParkingSpotController() {
         System.out.println("ParkingSpotController created!!!");
@@ -75,6 +81,7 @@ public class ParkingSpotController {
     public ResponseEntity<Page<ParkingSpotModel>> getAllParkingSpots(@PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable){
 //        System.out.println(String.format("As variaveis globais sao: %s e %s", appName, exemploString));
         myBean.method();
+        System.out.println(message);
         return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.findAll(pageable));
     }
 
