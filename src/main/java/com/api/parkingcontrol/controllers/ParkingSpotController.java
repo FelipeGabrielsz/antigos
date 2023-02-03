@@ -31,6 +31,7 @@ import java.util.UUID;
 //Definindo o escopo dessa classe
 @Scope("prototype")
 //Especificando o arquivo em que encontrará a propriedade global
+//Se for mais de um arquivo utilizamos o @PropertySources no PLURAL
 @PropertySource("classpath:custom.properties")
 public class ParkingSpotController {
 

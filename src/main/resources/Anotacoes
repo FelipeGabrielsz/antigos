@@ -50,3 +50,6 @@ Spring Boot Anottations
             criar um arquivo custom e fazer ele acha-lo também, precisamos da anotação @PropertySource, exemplo
             dela:
                 -> @PropertySource("classpath:arquivo-custom.properties")
+        -> @PropertySources
+            -> É a mesma coisa que o de cima, porém é para quando temos mais de um arquivo, um dos motivos,
+            do nome dele ser no plural.
