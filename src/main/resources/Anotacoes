@@ -31,3 +31,17 @@ Spring Boot Anottations
             ->Como dito no item acima, quando uma classe é anotada com algum bean do spring, a mesma é iniciali-
             zada juntamente com o spring. Com isso vem o @Lazy, que deixa "preguiçosa" a inicialização da classe,
             ou seja, temos que injeta-la em algum lugar para ela inicializar.
+        ->@Primary
+            ->Assim como o Qualifier, o Primary especifica preferencia na hora de inicializar quando a classe
+            concorre com outras classes de abstração da mesma interface. Uma das diferençar, é que colocamos
+            a anotação em cima da classe que queremos preferencia.
+        ->@Scope
+            -> Limita o escopo do bean, um dos tipos de scope é o @Scope("singleton"), que cria esse bean, e
+            deixa disponivel quando queremos utilizar.
+            -> @Scope("singleton")
+                -> Singleton cria, inicializa e armazena o Bean uma vez só, ou seja, nao será criado sempre
+                quando acionado.
+            -> @Scope("prototype")
+                ->Diferente do singleton, o prototype criará o bean sempre quando acionado, ou seja, quando
+                chamado um metodo de dentro da classe bean
+            -> Existem outros opções de escopo.

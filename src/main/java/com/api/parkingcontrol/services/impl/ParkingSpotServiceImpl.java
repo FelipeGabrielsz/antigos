@@ -6,6 +6,7 @@ import com.api.parkingcontrol.repositories.ParkingSpotRepository;
 import com.api.parkingcontrol.services.ParkingSpotService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,9 @@ import javax.transaction.Transactional;
 import java.util.Optional;
 import java.util.UUID;
 
+/*Assim como o Qualifier, o Primary especifica preferencia na hora de inicializar quando a classe concorre
+* com outra classes de abstração da mesma interface*/
+@Primary
 @Service
 public class ParkingSpotServiceImpl implements ParkingSpotService {
 

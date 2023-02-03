@@ -9,6 +9,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Scope;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -26,12 +27,14 @@ import java.util.UUID;
 @RestController
 @CrossOrigin(origins = "*", maxAge = 3600)
 @RequestMapping("/parking-spot")
+//Definindo o escopo dessa classe
+@Scope("prototype")
 public class ParkingSpotController {
 
     @Autowired
     //Temos que passar o nome da classe da implementação que queremos dar procedencia na subida do bean
     //Tem que começar com letra minuscula
-    @Qualifier("parkingSpotServiceImpl")
+//    @Qualifier("parkingSpotServiceImpl")
     private ParkingSpotService parkingSpotService;
 
     @Autowired
@@ -46,6 +49,10 @@ public class ParkingSpotController {
 
     @Value("${exemplo.string}")
     private String exemploString;
+
+    public ParkingSpotController() {
+        System.out.println("ParkingSpotController created!!!");
+    }
 
     @PostMapping
     public ResponseEntity<Object> saveParkingSpot(@RequestBody @Valid ParkingSpotDto parkingSpotDto){
@@ -66,7 +73,7 @@ public class ParkingSpotController {
 
     @GetMapping
     public ResponseEntity<Page<ParkingSpotModel>> getAllParkingSpots(@PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable){
-        System.out.println(String.format("As variaveis globais sao: %s e %s", appName, exemploString));
+//        System.out.println(String.format("As variaveis globais sao: %s e %s", appName, exemploString));
         myBean.method();
         return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.findAll(pageable));
     }
