@@ -45,11 +45,17 @@ Spring Boot Anottations
                 ->Diferente do singleton, o prototype criará o bean sempre quando acionado, ou seja, quando
                 chamado um metodo de dentro da classe bean
             -> Existem outros opções de escopo.
-        -> @PropertySource
+        ->@PropertySource
             ->Por padrão, o spring acha automaticamente o arquivo "application.properties", porém se quisermos
             criar um arquivo custom e fazer ele acha-lo também, precisamos da anotação @PropertySource, exemplo
             dela:
                 -> @PropertySource("classpath:arquivo-custom.properties")
-        -> @PropertySources
+        ->@PropertySources
             -> É a mesma coisa que o de cima, porém é para quando temos mais de um arquivo, um dos motivos,
             do nome dele ser no plural.
+        ->@Profile
+            ->É utilizado para distinguir valores/propriedades/beans/... quando temos mais de um ambiente,
+            por exemplo: dev, uat, prd...
+            -> Basta anota-lo em cima do metodo e definir qual ambiente ele será executado, exemplo:
+                -> @Profile("dev"), PORÉM para o spring saber qual ambiente estamos, temos que definir a se-
+                guinte propriedade no application.properties, exemplo: spring.profiles.active=dev
