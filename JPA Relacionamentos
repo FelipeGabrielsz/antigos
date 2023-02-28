@@ -1,9 +1,12 @@
 - OneToMany = Dentro de uma Pergunta, eu posso fazer referencia ao ID de varias respostas.
+Ou seja, através de uma Pergunta (idPer1) eu posso recuperar todas as respostas que tem os ID vinculados.
+Exemplo: Pergunta: Qual é a cor - idPer 1 - Respostas: "Vermelho" - idRespo 1 - "Azul" - idRespo 2. 
 
 ---------------------------------------------------------------------------
 
-- ManyToOne = Dentro de cada Model da Respsota que for salvo naquela thread, pode fazer referencia a o ID da pergunta vinculada,
-exemplo: 'sim' - idPer: 1, 'nao' - idPer: 2 | isso tudo na mesma persistencia.
+- ManyToOne = Dentro de cada Model de Resposta que for salva naquela thread, será vinculado a Uma pergunta.
+Exemplo: 'sim' - idPer: 1, 'não' - idPer: 1 | isso tudo na mesma persistencia.
+Ou seja, tivemos 2 respostas, ou seja, Many, porém tivemos apenas 1 pergunta, ou seja, One.
 
 ----------------------------------------------------------------------------
 
@@ -18,5 +21,7 @@ Ou seja, ai temos  Varios Templates referenciando a Uma Pergunta e Varias Pergun
 
 Isso facilita muito a busca, por exemplo, eu posso busca uma lista de perguntas que está vinculado ao template id = 1.
 Como também posso buscar uma Lista de templates que está vinculado a Pergunta com o id = 1.
+
+O dono da relação é sempre a entidade que tem a coluna foreign key.
 
 ----------------------------------------------------------------------------
