@@ -1,5 +1,6 @@
 package com.api.parkingcontrol.controllers;
 
+import com.api.parkingcontrol.AppProperties;
 import com.api.parkingcontrol.LazyBean;
 import com.api.parkingcontrol.MyBean;
 import com.api.parkingcontrol.dtos.ParkingSpotDto;
@@ -27,7 +28,7 @@ import java.util.UUID;
 
 @RestController
 @CrossOrigin(origins = "*", maxAge = 3600)
-@RequestMapping("/parking-spot")
+@RequestMapping("'/parking-spot'")
 //Definindo o escopo dessa classe
 @Scope("prototype")
 //Especificando o arquivo em que encontrará a propriedade global
@@ -47,9 +48,18 @@ public class ParkingSpotController {
     @Autowired
     private LazyBean lazyBean;
 
+    @Autowired
+    private AppProperties appProperties;
+
     //Essa variavel está la no nosso properties
     @Value("${app.name}")
     private String appName;
+
+    @Value("${app.port}")
+    private String appPort;
+
+    @Value("${app.host}")
+    private String appHost;
 
     @Value("${exemplo.string}")
     private String exemploString;
@@ -81,6 +91,11 @@ public class ParkingSpotController {
     @GetMapping
     public ResponseEntity<Page<ParkingSpotModel>> getAllParkingSpots(@PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable){
 //        System.out.println(String.format("As variaveis globais sao: %s e %s", appName, exemploString));
+
+        //Gerados através de uma classe que mapeia nossas properties
+        System.out.println("App Name: " + appProperties.getName());
+        System.out.println("App Port: " + appProperties.getPort());
+        System.out.println("App Host: " + appProperties.getHost());
         myBean.method();
         System.out.println(message);
         return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.findAll(pageable));
