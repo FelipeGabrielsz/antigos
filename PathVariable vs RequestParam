@@ -1,0 +1,18 @@
+1. @PathVariable
+
+  Identifica um recurso ou recursos específicos
+  Exemplo: Busca por ID de entidades. URL: /vmware/vm/{id}
+  @PathVariable(value = "id"). Na url: /{id}
+
+  Parâmetros de consulta são adicionados ao final da URL, podendo assim permitir a omissão de alguns valores desde que sejam seguidos os padrões de serialização.
+
+2. @RequestParam — Altere o escopo da solicitação
+
+   Por exemplo, classificar, filtrar/corresponder a um nome, tipo, tamanho, estado, etc. Exemplo:
+   https://example.com/articles?sort=ASC&page=2. sort=ASC é um parâmetro de consulta. 
+   Eles podem ser usados em critérios de filtragem, critérios de classificação ou para representar o número da página atual em uma coleção paginada.
+   @RequestParam(value = "data", required = true) String data. Na url: /data
+   
+   
+Referências:
+  https://medium.com/@LadyNoBug/api-design-f37bb37acf13
