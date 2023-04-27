@@ -1,12 +1,15 @@
-O JDBC é uma camada de abstração sobre os drivers de banco de dados relacional específicos do fornecedor. Sem JDBC você teria que lidar com peculiaridades de um DB específico (não muito divertido). JDBC, no entanto, é muito baixo nível e envolve um monte de código clichê.
+O JDBC é uma camada de abstração sobre os drivers de banco de dados relacional específicos do fornecedor. Sem JDBC você teria que lidar com peculiaridades de
+um DB específico (não muito divertido). JDBC, no entanto, é muito baixo nível e envolve um monte de código clichê.
 
 JPA é uma especificação de um ORM (apenas uma interface). É inútil sem uma implementação.
 
-ORM é um tipo de estrutura preocupada em salvar e recuperar objetos de/para o banco de dados relacional. Existem muitos ORMs por aí com diferentes níveis de abstração. Alguns deles exigem SQL escrito manualmente.
+ORM é um tipo de estrutura preocupada em salvar e recuperar objetos de/para o banco de dados relacional. Existem muitos ORMs por aí com diferentes níveis de abstração.
+Alguns deles exigem SQL escrito manualmente.
 
 Alguns dos ORMs implementam JPA (Hibernate ou EclipseLink, por exemplo). A maioria deles é construída em cima do JDBC.
 
-Esses ORMs fornecem o nível máximo de abstração ao ponto em que você quase nunca precisa escrever consultas SQL. Algumas pessoas adoram ORMs baseados em JPA (eles reduzem o clichê), alguns odeiam (a abstração é vazada, a especificação é excessivamente complexa e há muitos casos de esquina).
+Esses ORMs fornecem o nível máximo de abstração ao ponto em que você quase nunca precisa escrever consultas SQL. Algumas pessoas adoram ORMs baseados em JPA
+(eles reduzem o clichê), alguns odeiam (a abstração é vazada, a especificação é excessivamente complexa e há muitos casos de esquina).
 
 Analogia Java:
 
@@ -20,11 +23,17 @@ Em termos leigos:
 
 JDBC é um padrão para acesso ao banco de dados
 JPA é um padrão para ORM
-JDBC é um padrão para se conectar a um banco de dados diretamente e executar SQL contra ele - por exemplo, etc. Os conjuntos de dados podem ser retornados que você pode manipular em seu aplicativo, e você pode fazer todas as coisas usuais como , , executar procedimentos armazenados, etc. É uma das tecnologias subjacentes por trás da maioria dos acessos ao banco de dados Java (incluindo provedores JPA).SELECT * FROM USERSINSERTDELETE
+JDBC é um padrão para se conectar a um banco de dados diretamente e executar SQL contra ele - por exemplo, etc. Os conjuntos de dados podem ser retornados que você
+pode manipular em seu aplicativo, e você pode fazer todas as coisas usuais como , , executar procedimentos armazenados, etc. É uma das tecnologias subjacentes por trás
+da maioria dos acessos ao banco de dados Java (incluindo provedores JPA).SELECT * FROM USERSINSERTDELETE
 
-Um dos problemas com os aplicativos JDBC tradicionais é que muitas vezes você pode ter algum código ruim onde ocorrem muitos mapeamentos entre conjuntos de dados e objetos, a lógica é misturada com SQL, etc.
+Um dos problemas com os aplicativos JDBC tradicionais é que muitas vezes você pode ter algum código ruim onde ocorrem muitos mapeamentos entre conjuntos de dados
+e objetos, a lógica é misturada com SQL, etc.
 
-JPA é um padrão para Mapeamento Relacional de Objetos. Esta é uma tecnologia que permite mapear entre objetos em tabelas de código e banco de dados. Isso pode "ocultar" o SQL do desenvolvedor para que tudo com o qual eles lidem sejam classes Java, e o provedor permite salvá-las e carregá-las magicamente. Principalmente, arquivos de mapeamento XML ou anotações em getters e setters podem ser usados para dizer ao provedor JPA quais campos em seu mapa de objeto para quais campos no banco de dados. O provedor JPA mais famoso é o Hibernate, por isso é um bom lugar para começar por exemplos concretos.
+JPA é um padrão para Mapeamento Relacional de Objetos. Esta é uma tecnologia que permite mapear entre objetos em tabelas de código e banco de dados. Isso pode
+"ocultar" o SQL do desenvolvedor para que tudo com o qual eles lidem sejam classes Java, e o provedor permite salvá-las e carregá-las magicamente. Principalmente,
+arquivos de mapeamento XML ou anotações em getters e setters podem ser usados para dizer ao provedor JPA quais campos em seu mapa de objeto para quais campos
+no banco de dados. O provedor JPA mais famoso é o Hibernate, por isso é um bom lugar para começar por exemplos concretos.
 
 Outros exemplos incluem OpenJPA, toplink, etc.
 
