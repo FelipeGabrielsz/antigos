@@ -2,7 +2,8 @@ Trabalhar com manipulação de banco de dados tornou-se quase que obrigatório p
 que usar técnicas e ferramentas para realizar tais tarefa, muito conhecidas como por exemplo o PreparedStatement, DriverManager e assim por diante.
 
 Atualmente usamos frameworks ORM (Mapemanto Objeto-Relacional) que fazem toda a tarefa que antes era feita manualmente.
-Em poucas palavras um Framework ORM é responsável por abstrair um banco de dados relacional, permitindo que você trabalhe como se fosse um banco de dados orientado à objetos, o que é ideal para quem trabalha com uma linguagem que já é orientada à objetos, como é o caso do Java.
+Em poucas palavras um Framework ORM é responsável por abstrair um banco de dados relacional, permitindo que você trabalhe
+como se fosse um banco de dados orientado à objetos, o que é ideal para quem trabalha com uma linguagem que já é orientada à objetos, como é o caso do Java.
 
 Neste artigo usaremos o Hibernate em conjunto com o JPA para criar um CRUD básico.
 
