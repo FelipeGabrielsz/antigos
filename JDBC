@@ -23,9 +23,9 @@ Em termos leigos:
 
 JDBC é um padrão para acesso ao banco de dados
 JPA é um padrão para ORM
-JDBC é um padrão para se conectar a um banco de dados diretamente e executar SQL contra ele - por exemplo, etc. Os conjuntos de dados podem ser retornados que você
-pode manipular em seu aplicativo, e você pode fazer todas as coisas usuais como , , executar procedimentos armazenados, etc. É uma das tecnologias subjacentes por trás
-da maioria dos acessos ao banco de dados Java (incluindo provedores JPA).SELECT * FROM USERSINSERTDELETE
+JDBC é um padrão para se conectar a um banco de dados diretamente e executar SQL contra ele, por exemplo Os conjuntos de dados podem ser retornados que você
+pode manipular em seu aplicativo, e você pode fazer todas as coisas usuais como, executar procedimentos armazenados, etc. É uma das tecnologias subjacentes por trás
+da maioria dos acessos ao banco de dados Java (incluindo provedores JPA). SELECT * FROM USERSINSERTDELETE
 
 Um dos problemas com os aplicativos JDBC tradicionais é que muitas vezes você pode ter algum código ruim onde ocorrem muitos mapeamentos entre conjuntos de dados
 e objetos, a lógica é misturada com SQL, etc.
