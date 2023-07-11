@@ -6,7 +6,7 @@ Exemplo: Pergunta: Qual é a cor - idPer 1 - Respostas: "Vermelho" - idRespo 1 -
 
 - ManyToOne = Dentro de cada Model de Resposta que for salva naquela thread, será vinculado a Uma pergunta.
 Exemplo: 'sim' - idPer: 1, 'não' - idPer: 1 | isso tudo na mesma persistencia.
-Ou seja, tivemos 2 respostas, ou seja, Many, porém tivemos apenas 1 pergunta, ou seja, One.
+Ou seja, tivemos 2 respostas, então Many, porém tivemos apenas 1 pergunta, sendo assim One.
 
 ----------------------------------------------------------------------------
 
