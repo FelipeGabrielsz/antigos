@@ -1,0 +1,5 @@
+@Transactional
+  Uma boa prática colocarmos em todos metodos dos nossos services, para que o mesmo fique transacional. Para que ele garanta que a transação com o banco de dados
+vá acontecer obedecendo os principios das transações -> ACID = Atomica - Consistente - Isolada - Duravel
+  @Transactional(readOnly = true)
+    Com o readOnly = true, bloquearemos o banco de dados para escrita, consequentemente o deixaremos mais rapido. OBS: Em metodos de insert não podemos utiliza-la
