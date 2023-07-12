@@ -1,0 +1,4 @@
+Um dos ponstos importantes da utilização de DTOS, é evitar as repetições ciclicas, por exemplo:
+  -Quando damos um GET em um endpoint que retorna diretamente uma entidade e dentro dessa entidade tem outra fazendo referência,
+ele irá entrar em um loop uma chamando a outra.
+Com o DTO podemos não mapear essas referências a outras entidade. Se for apenas no REST, podemos também utilizar a anotação @JsonIgnore
