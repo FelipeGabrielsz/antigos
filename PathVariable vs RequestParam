@@ -1,3 +1,30 @@
+1 - Ambos @PathVariable e @RequestParam são anotações usadas no Spring MVC para extrair valores de uma URL de solicitação HTTP. No entanto, eles são usados em diferentes cenários.
+    @PathVariable é usado para extrair os valores das variáveis de caminho na URL. Variáveis de caminho são parte da URL em si. Eles são tipicamente usados para identificar
+    um recurso específico ou um grupo de recursos. Por exemplo, em uma URL como /users/{userId}, userId é uma variável de caminho.
+
+    Exemplo de uso:
+
+    @GetMapping("/users/{userId}")
+    public User getUser(@PathVariable String userId) {
+        // código para retornar o usuário
+    }
+
+2 - @RequestParam, por outro lado, é usado para extrair os valores dos parâmetros de consulta na URL. Parâmetros de consulta são pares de nome-valor que são anexados ao final da URL após um ponto de interrogação ?.
+    Eles são tipicamente usados para passar informações adicionais ao servidor que não são parte do caminho da URL. Por exemplo, em uma URL como /users?sort=asc, sort é um parâmetro de consulta.
+
+    Exemplo de uso:
+
+    @GetMapping("/users")
+    public List<User> getUsers(@RequestParam(required = false) String sort) {
+        // código para retornar os usuários
+    }
+
+- Em resumo, use @PathVariable quando o valor que você precisa é parte do caminho da URL e use @RequestParam quando o valor que você precisa é um parâmetro de consulta
+
+---------------------------------------------------------------
+
+Outras explicações e exemplos, seriam:
+
 1. @PathVariable
 
   Identifica um recurso ou recursos específicos
@@ -12,7 +39,6 @@
    https://example.com/articles?sort=ASC&page=2. sort=ASC é um parâmetro de consulta. 
    Eles podem ser usados em critérios de filtragem, critérios de classificação ou para representar o número da página atual em uma coleção paginada.
    @RequestParam(value = "data", required = true) String data. Na url: /data
-   
    
 Referências:
   https://medium.com/@LadyNoBug/api-design-f37bb37acf13
