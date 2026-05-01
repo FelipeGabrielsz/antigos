@@ -1,0 +1,104 @@
+Spring Boot Anottations
+
+    -> Stereotype
+        -> São anotações, que são Beans, onde indicará para o Spring, que o mesmo irá gerencia-las.
+            ->Exemplos delas: @Component (o mais generico/ Pai), @Repository, @Service, @RestController
+
+    -> Core
+        ->Beans
+            ->@Autowired
+            ->@Qualifier
+                -> Quando temos uma interface, por exemplo, Service e implementamos a mesma em 2 classes diferentes,
+                quando injetamos a mesma na Controller, o spring se perderá, pois não irá saber qual implementação
+                da mesma usurá, então o Qualifier da uma ordem de procedência entre elas
+            @Value
+                -> Conseguimos acessar propriedades criadas no application.properties ou bootstrap dentro
+                da nossa aplicação com o @Value("${propriedade.criada}")
+
+        -> Context
+            ->@Configuration
+                -> É um bean de configuração que o Spring irá levar em conta.
+            ->@ComponentScan
+                -> Serve especificar os pacotes em que o spring irá fazer a varredura e validar os beans. Utiliza-se
+                para algo mais custom, como excluir algum determinado package da varredura do Spring, isso porquê o
+                spring já tem essa anotação por default.
+            ->@Bean
+                ->Podemos criar Beans de qualquer classe com essa anotação, porém deverá até então, estar em uma
+                classe de config anotada com @Configuration
+                ->O Spring quando inicializa, ele já sobe todos os Beans e seus contrutores deles juntamente com
+                sua inicialização, ou seja, a classe já é startada quando quando o spring sobe.
+            ->@Lazy
+                ->Como dito no item acima, quando uma classe é anotada com algum bean do spring, a mesma é iniciali-
+                zada juntamente com o spring. Com isso vem o @Lazy, que deixa "preguiçosa" a inicialização da classe,
+                ou seja, temos que injeta-la em algum lugar para ela inicializar.
+            ->@Primary
+                ->Assim como o Qualifier, o Primary especifica preferencia na hora de inicializar quando a classe
+                concorre com outras classes de abstração da mesma interface. Uma das diferença, é que colocamos
+                a anotação em cima da classe que queremos preferencia.
+            ->@Scope
+                -> Limita o escopo do bean, um dos tipos de scope é o @Scope("singleton"), que cria esse bean, e
+                deixa disponivel quando queremos utilizar.
+                -> @Scope("singleton")
+                    -> Singleton cria, inicializa e armazena o Bean uma vez só, ou seja, nao será criado sempre
+                    quando acionado.
+                -> @Scope("prototype")
+                    ->Diferente do singleton, o prototype criará o bean sempre quando acionado, ou seja, quando
+                    chamado um metodo de dentro da classe bean
+                -> Existem outros opções de escopo.
+            ->@PropertySource
+                ->Por padrão, o spring acha automaticamente o arquivo "application.properties", porém se quisermos
+                criar um arquivo custom e fazer ele acha-lo também, precisamos da anotação @PropertySource, exemplo
+                dela:
+                    -> @PropertySource("classpath:arquivo-custom.properties")
+            ->@PropertySources
+                -> É a mesma coisa que o de cima, porém é para quando temos mais de um arquivo, um dos motivos,
+                do nome dele ser no plural.
+            ->@Profile
+                ->É utilizado para distinguir valores/propriedades/beans/... quando temos mais de um ambiente,
+                por exemplo: dev, uat, prd...
+                -> Basta anota-lo em cima do metodo e definir qual ambiente ele será executado, exemplo:
+                    -> @Profile("dev"), PORÉM para o spring saber qual ambiente estamos, temos que definir a se-
+                    guinte propriedade no application.properties, exemplo: spring.profiles.active=dev
+
+    -> Boot
+        ->@SpringBootApplication
+            -> É uma anotação que é formada por 3 outroas: @ComponentScan, @Configuration e @EnableAutoConfiguration
+        ->@EnableAutoConfiguration
+            -> habilita as config padrão do spring, a mesma já vem na anotação @SpringBootApplication, porém se
+            quisermos excluir alguma configuração e substituir pela nossa, podemos manualmente usar o
+            exclude() ou excludeName() no parametro da anotação.
+        ->@ConfigurationProperties
+            -> Semelhante ao @Value. Com ela podemos mapear propriedades no arquivo properties para DTOs no java.
+            -> Anotamos @ConfigurationProperties(prefix = "app") o prefix = "app" é o nosso prefixo que temos no
+            arquivo de properties, pois para a anotação funcionar, nossas propriedades que queremos mapear, precisam
+            ter um prefixo, exemplo: app.name, app.idade, app.cidade. No caso, o app é o nosso prefixo, pois ele
+            mapeará a repetição. Podemos ter qualquer prefixo, app foi apenas um exemplo.
+    -> Web
+        ->@RestController
+            -> Anotamos para APIs REST
+        ->@RequestMapping
+            -> Definimos qual será a URI que o cliente irá acessar para obter todos os metodos do endpoint.
+        ->@GetMapping
+            -> Deriva do RequestMapping
+        ->@PostMapping
+            -> Deriva do RequestMapping
+        ->@DeleteMapping
+            -> Deriva do RequestMapping
+        ->@PutMapping
+            -> Deriva do RequestMapping
+        ->@RequestBody
+            -> Passamos no corpo da requisição valores (JSON) que serão convertidos para objetos java.
+        ->@PathVariable
+            -> Identifica um recurso ou recursos específicos. Exemplo: Busca por ID de entidades.
+            -> É um caminho variável onde o cliente especifica na url.
+            -> @PathVariable(value = "id"). Na url: /{id}
+        ->@RequestParam
+            -> Por exemplo, classificar, filtrar/corresponder a um nome, tipo, tamanho, estado, etc. Exemplo:
+               https://example.com/articles?sort=ASC&page=2. sort=ASC é um parâmetro de consulta. Eles podem
+               ser usados em critérios de filtragem, critérios de classificação ou para representar o número da
+               página atual em uma coleção paginada.
+            ->@RequestParam(value = "data", required = true) String data. Na url: /data
+        ->@CrossOrigin
+            -> Definimos quais são as origens/domínios que poderão acessar nossa API
+            -> @CrossOrigin(origins = "dominios", maxAge = 3600) maxAge = Tempo que irá armazenar de resposta
+            -> Podemos realizar a níveis de classes, de metodos e globais
