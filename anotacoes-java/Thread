@@ -1,0 +1,7 @@
+Pense numa thread como uma sequência de comandos sendo executados em um programa. Se você tiver duas threads, terá duas sequências de comandos executando ao mesmo tempo no mesmo programa ou processo.
+
+Note que executar o mesmo programa duas vezes não é criar mais threads e sim criar dois processos do mesmo programa. Threads rodam concorrentemente num mesmo processo. Processos executam concorrentemente num sistema operacional.
+
+O uso de threads começa a ficar interessante quando você quer executar pelo menos duas coisas ao mesmo tempo em um programa para tirar vantagem da múltiplas CPUs ou ainda para evitar que o programa inteiro fique travado ao executar uma operação demorada.
+
+O caso de uso mais comum de threads no Java é para atender requisições em aplicações web. Se você está de alguma forma familiarizado com Servlets, Spring MVC, JSF, Struts ou algum outro framework web Java, deve saber que todos eles atendem cada requisição HTTP em uma thread diferente. Isso permite atender vários usuários simultaneamente e ao mesmo tempo ter um certo isolamento das informações, pois o servidor de aplicação (como o Tomcat ou JBoss) associa os dados de cada requisição com a respectiva thread, então isso faz com que o mesmo código seja executado por todos os usuários, mas cada com com informações isoladas umas das outras.

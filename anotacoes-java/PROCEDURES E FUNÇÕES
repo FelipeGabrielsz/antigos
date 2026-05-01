@@ -1,0 +1,12 @@
+Ambas são se fossem metodos no JAVA, porém feitos diretamente no banco de dados, dentro das procedures, podemos ter laços de repetição, variáveis, if, else ...
+
+Uma das diferenças entre Funções e Procedures é:
+
+Stored procedure
+  -> Não necessariamente precisam retornar valores
+  
+Funções
+  -> Geralmente retornam valores
+  
+  
+ Temos bibliotecas no Java que podemos criar procedures e executar no banco. Também libs ja prontas.
